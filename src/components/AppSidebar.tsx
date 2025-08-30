@@ -15,8 +15,23 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from './ui/sidebar';
+import { topics, Topic } from '@/lib/topics';
 
-export function AppSidebar() {
+interface AppSidebarProps {
+  activeTopic: Topic;
+  setActiveTopic: (topic: Topic) => void;
+}
+
+const icons: { [key: string]: React.ElementType } = {
+  Introduction: BookText,
+  'Variables & Data Types': Variable,
+  Loops: Repeat,
+  Methods: FunctionSquare,
+  OOP: Cuboid,
+};
+
+
+export function AppSidebar({ activeTopic, setActiveTopic }: AppSidebarProps) {
   return (
     <>
       <SidebarHeader>
@@ -29,43 +44,21 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarGroup>
             <SidebarGroupLabel>Topics</SidebarGroupLabel>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="#"
-                isActive
-                tooltip="Introduction to Java"
-              >
-                <BookText />
-                <span>Introduction</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#" tooltip="Variables & Data Types">
-                <Variable />
-                <span>Variables & Data Types</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#" tooltip="Loops and Control Flow">
-                <Repeat />
-                <span>Loops</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#" tooltip="Methods">
-                <FunctionSquare />
-                <span>Methods</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                href="#"
-                tooltip="Object-Oriented Programming"
-              >
-                <Cuboid />
-                <span>OOP</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {topics.map((topic) => {
+              const Icon = icons[topic.title] || BookText;
+              return (
+                <SidebarMenuItem key={topic.title}>
+                  <SidebarMenuButton
+                    onClick={() => setActiveTopic(topic)}
+                    isActive={activeTopic.title === topic.title}
+                    tooltip={topic.title}
+                  >
+                    <Icon />
+                    <span>{topic.title}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              );
+            })}
           </SidebarGroup>
         </SidebarMenu>
       </SidebarContent>
