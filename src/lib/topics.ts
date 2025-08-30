@@ -68,6 +68,52 @@ export const topics: Topic[] = [
 }`,
   },
   {
+    title: 'Conditionals',
+    description: 'Learn to control the flow of your program with if-else statements.',
+    content: `
+      <p>
+        Conditional statements are used to perform different actions based on different conditions.
+        Java supports the usual logical conditions from mathematics:
+      </p>
+      <ul>
+        <li>Less than: <code>a < b</code></li>
+        <li>Less than or equal to: <code>a <= b</code></li>
+        <li>Greater than: <code>a > b</code></li>
+        <li>Greater than or equal to: <code>a >= b</code></li>
+        <li>Equal to <code>a == b</code></li>
+        <li>Not Equal to: <code>a != b</code></li>
+      </ul>
+      <p>
+        You can use these conditions to perform different actions for different decisions. Java has the following conditional statements:
+      </p>
+      <ul>
+        <li>Use <code>if</code> to specify a block of code to be executed, if a specified condition is true.</li>
+        <li>Use <code>else</code> to specify a block of code to be executed, if the same condition is false.</li>
+        <li>Use <code>else if</code> to specify a new condition to test, if the first condition is false.</li>
+        <li>Use <code>switch</code> to specify many alternative blocks of code to be executed.</li>
+      </ul>
+    `,
+    exampleCode: `public class Main {
+    public static void main(String[] args) {
+        int time = 20;
+        if (time < 18) {
+            System.out.println("Good day.");
+        } else {
+            System.out.println("Good evening.");
+        }
+        
+        int number = 0;
+        if (number > 0) {
+            System.out.println("The number is positive.");
+        } else if (number < 0) {
+            System.out.println("The number is negative.");
+        } else {
+            System.out.println("The number is zero.");
+        }
+    }
+}`,
+  },
+  {
     title: 'Loops',
     description: 'Learn how to execute a block of code repeatedly using loops.',
     content: `
@@ -98,6 +144,39 @@ export const topics: Topic[] = [
         while (count < 5) {
             System.out.println("count = " + count);
             count++; // Don't forget to increment, or the loop will run forever!
+        }
+    }
+}`,
+  },
+  {
+    title: 'Arrays',
+    description: 'Discover how to store and manage collections of data using arrays.',
+    content: `
+      <p>
+        Arrays are used to store multiple values of the same type in a single variable.
+        This is useful for organizing and processing collections of data.
+      </p>
+      <p>
+        To declare an array, define the variable type with square brackets: <code>String[] cars;</code>
+        You can then initialize it with values. Array elements are accessed by their index number, starting from 0.
+      </p>
+    `,
+    exampleCode: `public class Main {
+    public static void main(String[] args) {
+        // Declare and initialize an array of strings
+        String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
+        
+        // Access an element
+        System.out.println("The second car is: " + cars[1]);
+
+        // Change an element
+        cars[0] = "Opel";
+        System.out.println("The first car is now: " + cars[0]);
+
+        // Loop through an array
+        System.out.println("\\nAll cars:");
+        for (int i = 0; i < cars.length; i++) {
+            System.out.println(cars[i]);
         }
     }
 }`,
@@ -179,6 +258,71 @@ public class Main {
         // Call the bark method on the objects
         myDog.bark();
         anotherDog.bark();
+    }
+}`,
+  },
+  {
+    title: 'Inheritance',
+    description: 'Understand how classes can inherit properties and methods from other classes.',
+    content: `
+      <p>
+        In Java, it is possible to inherit attributes and methods from one class to another. We group the "inheritance concept" into two categories:
+      </p>
+      <ul>
+        <li><strong>Subclass (child)</strong> - the class that inherits from another class.</li>
+        <li><strong>Superclass (parent)</strong> - the class being inherited from.</li>
+      </ul>
+      <p>
+        To inherit from a class, use the <code>extends</code> keyword. In the example below, the <code>Car</code> class inherits from the <code>Vehicle</code> class.
+      </p>
+    `,
+    exampleCode: `// Superclass
+class Vehicle {
+    protected String brand = "Ford";
+    public void honk() {
+        System.out.println("Tuut, tuut!");
+    }
+}
+
+// Subclass
+class Car extends Vehicle {
+    private String modelName = "Mustang";
+    public static void main(String[] args) {
+        Car myCar = new Car();
+        myCar.honk();
+        System.out.println(myCar.brand + " " + myCar.modelName);
+    }
+}`,
+  },
+  {
+    title: 'Exception Handling',
+    description: 'Learn how to handle runtime errors gracefully with try-catch blocks.',
+    content: `
+      <p>
+        When executing Java code, different errors can occur: coding errors made by the programmer, errors due to wrong input, or other unforeseeable things.
+      </p>
+      <p>
+        When an error occurs, Java will normally stop and generate an error message. The technical term for this is: Java will throw an <strong>exception</strong> (throw an error).
+      </p>
+      <p>
+        Java's exception handling is managed via five keywords: <code>try</code>, <code>catch</code>, <code>throw</code>, <code>throws</code>, and <code>finally</code>. The <code>try...catch</code> block is used to handle exceptions.
+      </p>
+      <ul>
+        <li>The <code>try</code> statement allows you to define a block of code to be tested for errors while it is being executed.</li>
+        <li>The <code>catch</code> statement allows you to define a block of code to be executed, if an error occurs in the try block.</li>
+      </ul>
+    `,
+    exampleCode: `public class Main {
+    public static void main(String[] args) {
+        try {
+            int[] myNumbers = {1, 2, 3};
+            System.out.println(myNumbers[10]); // This will cause an error
+        } catch (Exception e) {
+            System.out.println("Something went wrong.");
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("The 'try catch' is finished.");
+        }
     }
 }`,
   },

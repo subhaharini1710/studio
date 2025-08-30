@@ -5,6 +5,10 @@ import {
   FunctionSquare,
   Repeat,
   Variable,
+  Waypoints,
+  List,
+  GitBranchPlus,
+  ShieldAlert,
 } from 'lucide-react';
 import {
   SidebarHeader,
@@ -25,9 +29,13 @@ interface AppSidebarProps {
 const icons: { [key: string]: React.ElementType } = {
   Introduction: BookText,
   'Variables & Data Types': Variable,
+  Conditionals: Waypoints,
   Loops: Repeat,
+  Arrays: List,
   Methods: FunctionSquare,
   OOP: Cuboid,
+  Inheritance: GitBranchPlus,
+  'Exception Handling': ShieldAlert,
 };
 
 
