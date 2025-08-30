@@ -11,6 +11,7 @@ import {
   List,
   GitBranchPlus,
   ShieldAlert,
+  Copy,
 } from 'lucide-react';
 import {
   SidebarHeader,
@@ -37,6 +38,7 @@ const icons: { [key: string]: React.ElementType } = {
   Methods: FunctionSquare,
   OOP: Cuboid,
   Inheritance: GitBranchPlus,
+  Polymorphism: Copy,
   'Exception Handling': ShieldAlert,
 };
 
