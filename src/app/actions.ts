@@ -3,7 +3,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import os from 'os';
-import { exec as execCallback } from 'child_process';
+import { exec as execCallback, spawn } from 'child_process';
 import util from 'util';
 import { explainCompilationError } from '@/ai/flows/explain-compilation-errors';
 
@@ -16,7 +16,10 @@ type RunResult = {
   explanation?: string;
 };
 
-export async function runJavaCode(code: string): Promise<RunResult> {
+export async function runJavaCode(
+  code: string,
+  input: string
+): Promise<RunResult> {
   if (!code.trim()) {
     return { error: 'No code received. Please enter some Java code to run.' };
   }
@@ -47,20 +50,48 @@ export async function runJavaCode(code: string): Promise<RunResult> {
       }
     }
 
-    // Run the compiled code
-    try {
-      const { stdout } = await exec(`java -cp ${tempDir} Main`, {
-        timeout: EXECUTION_TIMEOUT,
+    // Run the compiled code with input
+    return new Promise((resolve) => {
+      const javaProcess = spawn('java', ['-cp', tempDir, 'Main']);
+      let stdout = '';
+      let stderr = '';
+      let timeout: NodeJS.Timeout;
+
+      javaProcess.stdout.on('data', (data) => {
+        stdout += data.toString();
       });
-      return { output: stdout };
-    } catch (runtimeError: any) {
-      return {
-        error:
-          runtimeError.stderr ||
-          runtimeError.stdout ||
-          'Unknown runtime error',
-      };
-    }
+
+      javaProcess.stderr.on('data', (data) => {
+        stderr += data.toString();
+      });
+
+      javaProcess.on('close', (code) => {
+        clearTimeout(timeout);
+        if (code === 0) {
+          resolve({ output: stdout });
+        } else {
+          resolve({ error: stderr || stdout || 'Unknown runtime error' });
+        }
+      });
+
+      javaProcess.on('error', (err) => {
+        clearTimeout(timeout);
+        resolve({ error: `Failed to start process: ${err.message}` });
+      });
+
+      // Write the input to stdin
+      if (input) {
+        javaProcess.stdin.write(input);
+      }
+      javaProcess.stdin.end();
+
+      // Timeout logic
+      timeout = setTimeout(() => {
+        javaProcess.kill('SIGKILL');
+        resolve({ error: 'Execution timed out after 10 seconds.' });
+      }, EXECUTION_TIMEOUT);
+    });
+
   } catch (e: any) {
     console.error('File system or execution error:', e);
     return {

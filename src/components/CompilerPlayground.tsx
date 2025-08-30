@@ -4,17 +4,33 @@ import { useState } from 'react';
 import { runJavaCode } from '@/app/actions';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { Loader2, Play, Terminal, Lightbulb } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
-const defaultCode = `public class Main {
+const defaultCode = `import java.util.Scanner;
+
+public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello, Offline Java World!");
-        // Try introducing an error, like removing a semicolon, to see the AI explanation.
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter your name:");
+        String name = scanner.nextLine();
+        System.out.println("Hello, " + name + "!");
+        
+        System.out.println("Let's test OOP. Creating a Dog object.");
+        Dog myDog = new Dog();
+        myDog.bark();
+        
+        scanner.close();
     }
-}`;
+}
+
+class Dog {
+    public void bark() {
+        System.out.println("Woof! Woof!");
+    }
+}
+`;
 
 type RunResult = {
   output?: string;
@@ -24,6 +40,7 @@ type RunResult = {
 
 export function CompilerPlayground() {
   const [code, setCode] = useState(defaultCode);
+  const [input, setInput] = useState('');
   const [result, setResult] = useState<RunResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,7 +48,7 @@ export function CompilerPlayground() {
     setIsLoading(true);
     setResult(null);
     try {
-      const res = await runJavaCode(code);
+      const res = await runJavaCode(code, input);
       setResult(res);
     } catch (e: any) {
       setResult({
@@ -52,9 +69,20 @@ export function CompilerPlayground() {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="Enter your Java code here"
-            className="h-64 w-full font-code text-sm bg-white dark:bg-card"
+            className="h-96 w-full font-code text-sm bg-white dark:bg-card"
             aria-label="Java code editor"
           />
+          <div className="grid gap-2">
+            <label htmlFor="stdin" className="text-sm font-medium">Standard Input (for Scanner)</label>
+            <Textarea
+              id="stdin"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Enter input for your code here"
+              className="h-24 w-full font-code text-sm bg-white dark:bg-card"
+              aria-label="Standard input for Java code"
+            />
+          </div>
           <Button
             onClick={handleRunCode}
             disabled={isLoading}
@@ -95,7 +123,7 @@ export function CompilerPlayground() {
             {result?.error && (
               <Alert variant="destructive">
                 <Terminal className="h-4 w-4" />
-                <AlertTitle>Compiler Error</AlertTitle>
+                <AlertTitle>Error</AlertTitle>
                 <AlertDescription>
                   <pre className="whitespace-pre-wrap font-code">
                     {result.error}
