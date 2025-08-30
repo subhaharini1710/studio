@@ -12,6 +12,7 @@ import {
   GitBranchPlus,
   ShieldAlert,
   Copy,
+  CheckCircle2,
 } from 'lucide-react';
 import {
   SidebarHeader,
@@ -23,10 +24,12 @@ import {
   SidebarGroupLabel,
 } from './ui/sidebar';
 import { topics, Topic } from '@/lib/topics';
+import { cn } from '@/lib/utils';
 
 interface AppSidebarProps {
   activeTopic: Topic;
   setActiveTopic: (topic: Topic) => void;
+  completedTopics: string[];
 }
 
 const icons: { [key: string]: React.ElementType } = {
@@ -43,7 +46,7 @@ const icons: { [key: string]: React.ElementType } = {
 };
 
 
-export function AppSidebar({ activeTopic, setActiveTopic }: AppSidebarProps) {
+export function AppSidebar({ activeTopic, setActiveTopic, completedTopics }: AppSidebarProps) {
   return (
     <>
       <SidebarHeader>
@@ -58,15 +61,20 @@ export function AppSidebar({ activeTopic, setActiveTopic }: AppSidebarProps) {
             <SidebarGroupLabel>Topics</SidebarGroupLabel>
             {topics.map((topic) => {
               const Icon = icons[topic.title] || BookText;
+              const isCompleted = completedTopics.includes(topic.title);
               return (
                 <SidebarMenuItem key={topic.title}>
                   <SidebarMenuButton
                     onClick={() => setActiveTopic(topic)}
                     isActive={activeTopic.title === topic.title}
                     tooltip={topic.title}
+                    className="flex justify-between"
                   >
-                    <Icon />
-                    <span>{topic.title}</span>
+                    <div className="flex items-center gap-2">
+                      <Icon />
+                      <span>{topic.title}</span>
+                    </div>
+                    {isCompleted && <CheckCircle2 className="h-5 w-5 text-green-500" />}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               );

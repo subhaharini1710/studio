@@ -1,8 +1,15 @@
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctAnswer: string;
+}
+
 export interface Topic {
   title: string;
   description: string;
   content: string;
   exampleCode: string;
+  quiz: QuizQuestion[];
 }
 
 export const topics: Topic[] = [
@@ -31,6 +38,18 @@ export const topics: Topic[] = [
         System.out.println("Hello, World!");
     }
 }`,
+    quiz: [
+      {
+        question: "What is the entry point of a Java program?",
+        options: ["run()", "start()", "main()", "execute()"],
+        correctAnswer: "main()",
+      },
+      {
+        question: "Which keyword is used to define a class in Java?",
+        options: ["class", "void", "public", "static"],
+        correctAnswer: "class",
+      }
+    ]
   },
   {
     title: 'Variables & Data Types',
@@ -66,6 +85,18 @@ export const topics: Topic[] = [
         System.out.println("Is it fun? " + isFun);
     }
 }`,
+    quiz: [
+      {
+        question: "Which data type is used to store whole numbers?",
+        options: ["String", "double", "int", "char"],
+        correctAnswer: "int",
+      },
+      {
+        question: "How do you store a single character like 'A'?",
+        options: ["String", "char", "character", "int"],
+        correctAnswer: "char",
+      }
+    ]
   },
   {
     title: 'Conditionals',
@@ -112,6 +143,18 @@ export const topics: Topic[] = [
         }
     }
 }`,
+    quiz: [
+        {
+            question: "Which statement is used to execute a block of code if a condition is true?",
+            options: ["if", "else", "while", "for"],
+            correctAnswer: "if",
+        },
+        {
+            question: "What is the correct operator for 'not equal to'?",
+            options: ["<>", "!=", "==", "><"],
+            correctAnswer: "!=",
+        }
+    ]
   },
   {
     title: 'Loops',
@@ -147,6 +190,18 @@ export const topics: Topic[] = [
         }
     }
 }`,
+    quiz: [
+        {
+            question: "Which loop is best when you know the exact number of iterations?",
+            options: ["while", "for", "do-while", "if"],
+            correctAnswer: "for",
+        },
+        {
+            question: "What happens if you forget to increment the counter in a while loop?",
+            options: ["The loop runs once", "The code doesn't compile", "It creates an infinite loop", "The loop is skipped"],
+            correctAnswer: "It creates an infinite loop",
+        }
+    ]
   },
   {
     title: 'Arrays',
@@ -180,6 +235,18 @@ export const topics: Topic[] = [
         }
     }
 }`,
+    quiz: [
+        {
+            question: "What is the index of the first element in a Java array?",
+            options: ["1", "0", "-1", "first"],
+            correctAnswer: "0",
+        },
+        {
+            question: "How do you get the number of elements in an array named 'myArray'?",
+            options: ["myArray.size()", "myArray.length()", "myArray.length", "myArray.count"],
+            correctAnswer: "myArray.length",
+        }
+    ]
   },
   {
     title: 'Methods',
@@ -217,6 +284,18 @@ export const topics: Topic[] = [
         System.out.println("The sum is: " + sum);
     }
 }`,
+    quiz: [
+        {
+            question: "What is the main benefit of using methods?",
+            options: ["Faster code", "Code reuse", "Less memory usage", "Simpler syntax"],
+            correctAnswer: "Code reuse",
+        },
+        {
+            question: "What keyword is used to return a value from a method?",
+            options: ["return", "get", "void", "send"],
+            correctAnswer: "return",
+        }
+    ]
   },
   {
     title: 'OOP',
@@ -260,6 +339,18 @@ public class Main {
         anotherDog.bark();
     }
 }`,
+    quiz: [
+        {
+            question: "What is a blueprint for creating objects in Java?",
+            options: ["Object", "Method", "Class", "Variable"],
+            correctAnswer: "Class",
+        },
+        {
+            question: "What is an instance of a class called?",
+            options: ["Object", "Blueprint", "Method", "Instance"],
+            correctAnswer: "Object",
+        }
+    ]
   },
   {
     title: 'Inheritance',
@@ -293,6 +384,18 @@ class Car extends Vehicle {
         System.out.println(myCar.brand + " " + myCar.modelName);
     }
 }`,
+    quiz: [
+        {
+            question: "Which keyword is used for inheritance in Java?",
+            options: ["inherits", "extends", "implements", "uses"],
+            correctAnswer: "extends",
+        },
+        {
+            question: "What is the class that is being inherited from called?",
+            options: ["Subclass", "Child class", "Superclass", "Derived class"],
+            correctAnswer: "Superclass",
+        }
+    ]
   },
   {
     title: 'Polymorphism',
@@ -334,7 +437,19 @@ public class Main {
         myPig.animalSound();
         myDog.animalSound();
     }
-}`
+}`,
+    quiz: [
+        {
+            question: "What does Polymorphism mean?",
+            options: ["One form", "Many forms", "No forms", "New form"],
+            correctAnswer: "Many forms",
+        },
+        {
+            question: "Polymorphism is closely related to which other OOP concept?",
+            options: ["Encapsulation", "Abstraction", "Inheritance", "Methods"],
+            correctAnswer: "Inheritance",
+        }
+    ]
   },
   {
     title: 'Exception Handling',
@@ -367,5 +482,17 @@ public class Main {
         }
     }
 }`,
+    quiz: [
+        {
+            question: "Which block is used to test code for errors?",
+            options: ["catch", "finally", "try", "throw"],
+            correctAnswer: "try",
+        },
+        {
+            question: "Which block is executed if an error occurs in the try block?",
+            options: ["catch", "finally", "error", "except"],
+            correctAnswer: "catch",
+        }
+    ]
   },
 ];
