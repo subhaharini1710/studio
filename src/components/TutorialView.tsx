@@ -19,13 +19,17 @@ export function TutorialView({ topic }: TutorialViewProps) {
       <CardContent className="prose prose-stone dark:prose-invert max-w-none">
         <div dangerouslySetInnerHTML={{ __html: topic.content }} />
         
-        <h4>Example Code:</h4>
-        <div className="rounded-md bg-secondary p-4 font-code text-sm">
-          <pre className="!bg-transparent !p-0">
-            <code>
-              {topic.exampleCode}
-            </code>
-          </pre>
+        <div className="not-prose mt-6 rounded-lg border bg-slate-50 dark:bg-slate-900">
+            <div className="flex items-center justify-between p-4 border-b">
+                <h4 className="text-lg font-semibold">Example Code</h4>
+            </div>
+            <div className="p-4 font-code text-sm">
+                <pre className="!bg-transparent !p-0 whitespace-pre-wrap">
+                    <code>
+                        {topic.exampleCode}
+                    </code>
+                </pre>
+            </div>
         </div>
         <p>
           Try running the code in the editor below. Then, try changing it
