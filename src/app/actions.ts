@@ -32,6 +32,8 @@ export async function runJavaCode(
 
     // Compile the code
     try {
+      // The -d flag tells javac where to put the compiled .class files.
+      // We'll put them in the same temporary directory.
       await exec(`javac -d ${tempDir} ${filePath}`, { timeout: EXECUTION_TIMEOUT });
     } catch (compilationError: any) {
       const errorMessage =
@@ -52,7 +54,11 @@ export async function runJavaCode(
 
     // Run the compiled code with input
     return new Promise((resolve) => {
-      const javaProcess = spawn('java', ['-cp', tempDir, 'Main']);
+      // The `cwd` (current working directory) option is crucial. It tells the `java` process
+      // to run from within the directory containing our compiled classes.
+      // The `-cp .` argument tells Java to look for classes in the current directory (`.`).
+      const javaProcess = spawn('java', ['-cp', '.', 'Main'], { cwd: tempDir });
+      
       let stdout = '';
       let stderr = '';
       let timeout: NodeJS.Timeout;
@@ -67,14 +73,15 @@ export async function runJavaCode(
 
       javaProcess.on('close', (code) => {
         clearTimeout(timeout);
-        // The "Picked up _JAVA_OPTIONS" message from Java is sent to stderr.
-        // We check if stderr contains an actual error message before treating it as one.
-        // A non-zero exit code usually indicates a real error.
-        if (code !== 0) {
-           resolve({ error: stderr || `Process exited with code ${code}` });
+        // A non-zero exit code usually indicates a real runtime error.
+        // We also check stderr for any actual error content, filtering out common informational messages.
+        const actualError = stderr.split('\n').filter(line => !line.includes('Picked up _JAVA_OPTIONS')).join('\n').trim();
+        
+        if (code !== 0 && actualError) {
+           resolve({ error: actualError });
         } else {
-           // On successful execution, stdout might be empty but stderr has info messages.
-           // We return both, but prioritize stdout as the primary output.
+           // On successful execution, stdout contains the primary output.
+           // We return stdout, but can also include non-error stderr messages if stdout is empty.
            resolve({ output: stdout || stderr });
         }
       });
