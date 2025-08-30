@@ -1,3 +1,5 @@
+'use client';
+
 import {
   BookText,
   Code2,
