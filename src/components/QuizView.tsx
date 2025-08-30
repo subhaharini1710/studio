@@ -15,15 +15,12 @@ interface QuizViewProps {
   isCompleted: boolean;
 }
 
-type AnswerStatus = 'correct' | 'incorrect' | 'unanswered';
-
 export function QuizView({ topic, onComplete, isCompleted }: QuizViewProps) {
   const [answers, setAnswers] = useState<(string | null)[]>(
     Array(topic.quiz.length).fill(null)
   );
-  // Initialize submitted state based on isCompleted to avoid showing results prematurely
-  const [submitted, setSubmitted] = useState(isCompleted);
-  
+  const [submitted, setSubmitted] = useState(false);
+
   const handleAnswerChange = (questionIndex: number, selectedOption: string) => {
     if (submitted) return;
     const newAnswers = [...answers];
@@ -52,31 +49,27 @@ export function QuizView({ topic, onComplete, isCompleted }: QuizViewProps) {
   }, 0);
 
   if (isCompleted && !submitted) {
-     // This state occurs when a user retries a completed quiz.
-     // By setting submitted to false, it lets them take the quiz again.
-     // The logic below will handle the rest.
-  } else if (isCompleted) {
-     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Quiz: {topic.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <Alert variant="default" className="border-green-500/50 text-green-900 dark:text-green-200 dark:border-green-500/50 [&>svg]:text-green-600">
-                    <CheckCircle className="h-4 w-4" />
-                    <AlertTitle className="text-green-800 dark:text-green-300">Congratulations!</AlertTitle>
-                    <AlertDescription>
-                        You have already passed this quiz.
-                    </AlertDescription>
-                </Alert>
-                 <Button onClick={handleRetry} className="mt-4">
-                    <RefreshCw className="mr-2 h-4 w-4" />
-                    Try Again
-                </Button>
-            </CardContent>
-        </Card>
-     )
-  }
+    return (
+       <Card>
+           <CardHeader>
+               <CardTitle>Quiz: {topic.title}</CardTitle>
+           </CardHeader>
+           <CardContent>
+               <Alert variant="default" className="border-green-500/50 text-green-900 dark:text-green-200 dark:border-green-500/50 [&>svg]:text-green-600">
+                   <CheckCircle className="h-4 w-4" />
+                   <AlertTitle className="text-green-800 dark:text-green-300">Congratulations!</AlertTitle>
+                   <AlertDescription>
+                       You have already passed this quiz.
+                   </AlertDescription>
+               </Alert>
+                <Button onClick={handleRetry} className="mt-4">
+                   <RefreshCw className="mr-2 h-4 w-4" />
+                   Try Again
+               </Button>
+           </CardContent>
+       </Card>
+    )
+ }
 
   return (
     <Card>
