@@ -41,6 +41,7 @@ export default function Home() {
             <TutorialView topic={activeTopic} />
             {activeTopic.quiz && (
               <QuizView
+                key={activeTopic.title}
                 topic={activeTopic}
                 onComplete={handleQuizCompletion}
                 isCompleted={completedTopics.includes(activeTopic.title)}
