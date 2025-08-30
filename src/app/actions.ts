@@ -26,7 +26,7 @@ export async function runJavaCode(
 
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'java-compiler-'));
   const filePath = path.join(tempDir, 'Main.java');
-
+  
   try {
     await fs.writeFile(filePath, code);
 
@@ -70,7 +70,15 @@ export async function runJavaCode(
         if (code === 0) {
           resolve({ output: stdout });
         } else {
-          resolve({ error: stderr || stdout || 'Unknown runtime error' });
+          // The "Picked up _JAVA_OPTIONS" message from Java is sent to stderr.
+          // We check if stderr contains a known Java error pattern before treating it as a real error.
+          // This helps avoid showing non-error messages as errors.
+          const isRealError = stderr.includes('Error:') || (stderr.trim() && !stdout.trim());
+          if (isRealError) {
+             resolve({ error: stderr || 'Unknown runtime error' });
+          } else {
+             resolve({ output: stdout || stderr });
+          }
         }
       });
 
