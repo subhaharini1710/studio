@@ -21,7 +21,8 @@ export function QuizView({ topic, onComplete, isCompleted }: QuizViewProps) {
   const [answers, setAnswers] = useState<(string | null)[]>(
     Array(topic.quiz.length).fill(null)
   );
-  const [submitted, setSubmitted] = useState(false);
+  // Initialize submitted state based on isCompleted to avoid showing results prematurely
+  const [submitted, setSubmitted] = useState(isCompleted);
   
   const handleAnswerChange = (questionIndex: number, selectedOption: string) => {
     if (submitted) return;
@@ -51,6 +52,10 @@ export function QuizView({ topic, onComplete, isCompleted }: QuizViewProps) {
   }, 0);
 
   if (isCompleted && !submitted) {
+     // This state occurs when a user retries a completed quiz.
+     // By setting submitted to false, it lets them take the quiz again.
+     // The logic below will handle the rest.
+  } else if (isCompleted) {
      return (
         <Card>
             <CardHeader>
