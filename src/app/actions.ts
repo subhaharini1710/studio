@@ -26,7 +26,7 @@ export async function runJavaCode(
 
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'java-compiler-'));
   const filePath = path.join(tempDir, 'Main.java');
-  
+
   try {
     await fs.writeFile(filePath, code);
 
@@ -53,7 +53,7 @@ export async function runJavaCode(
     }
 
     // Run the compiled code with input
-    return new Promise((resolve) => {
+    const runResult = await new Promise<RunResult>((resolve) => {
       // The `cwd` (current working directory) option is crucial. It tells the `java` process
       // to run from within the directory containing our compiled classes.
       // The `-cp .` argument tells Java to look for classes in the current directory (`.`).
@@ -100,9 +100,11 @@ export async function runJavaCode(
       // Timeout logic
       timeout = setTimeout(() => {
         javaProcess.kill('SIGKILL');
-        resolve({ error: 'Execution timed out after 10 seconds.' });
+        resolve({ error: `Execution timed out after ${EXECUTION_TIMEOUT / 1000} seconds.` });
       }, EXECUTION_TIMEOUT);
     });
+    
+    return runResult;
 
   } catch (e: any) {
     console.error('File system or execution error:', e);
