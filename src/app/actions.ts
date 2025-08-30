@@ -32,7 +32,7 @@ export async function runJavaCode(
 
     // Compile the code
     try {
-      await exec(`javac ${filePath}`, { timeout: EXECUTION_TIMEOUT });
+      await exec(`javac -d ${tempDir} ${filePath}`, { timeout: EXECUTION_TIMEOUT });
     } catch (compilationError: any) {
       const errorMessage =
         compilationError.stderr ||
@@ -67,18 +67,15 @@ export async function runJavaCode(
 
       javaProcess.on('close', (code) => {
         clearTimeout(timeout);
-        if (code === 0) {
-          resolve({ output: stdout });
+        // The "Picked up _JAVA_OPTIONS" message from Java is sent to stderr.
+        // We check if stderr contains an actual error message before treating it as one.
+        // A non-zero exit code usually indicates a real error.
+        if (code !== 0) {
+           resolve({ error: stderr || `Process exited with code ${code}` });
         } else {
-          // The "Picked up _JAVA_OPTIONS" message from Java is sent to stderr.
-          // We check if stderr contains a known Java error pattern before treating it as a real error.
-          // This helps avoid showing non-error messages as errors.
-          const isRealError = stderr.includes('Error:') || (stderr.trim() && !stdout.trim());
-          if (isRealError) {
-             resolve({ error: stderr || 'Unknown runtime error' });
-          } else {
-             resolve({ output: stdout || stderr });
-          }
+           // On successful execution, stdout might be empty but stderr has info messages.
+           // We return both, but prioritize stdout as the primary output.
+           resolve({ output: stdout || stderr });
         }
       });
 
